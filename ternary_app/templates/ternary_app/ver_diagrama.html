@@ -1,0 +1,67 @@
+{% extends 'ternary_app/base.html' %}
+
+{% block title %}Ver Diagrama - {{ diagram.title }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <h2 class="mb-4 text-center">{{ diagram.title }}</h2>
+
+        <div class="mb-3 text-center">
+            {% if diagram.image %}
+                <img src="{{ diagram.image.url }}" alt="Diagrama ternario" class="img-fluid rounded border" style="max-height: 500px;">
+
+                    <a href="{{ diagram.image.url }}" class="btn btn-success mt-2" download>
+                        <i class="fas fa-download"></i> Descargar Imagen
+                    </a>
+            {% else %}
+                <p class="text-danger">No se pudo generar la imagen del diagrama.</p>
+            {% endif %}
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Detalles del Diagrama</h5>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><strong>Etiquetas:</strong> A = {{ diagram.label_a }}, B = {{ diagram.label_b }}, C = {{ diagram.label_c }}</li>
+                    <li class="list-group-item"><strong>Mostrar cuadrícula:</strong> {{ diagram.show_grid|yesno:"Sí,No" }}</li>
+                    <li class="list-group-item"><strong>Fecha de creación:</strong> {{ diagram.created_at|date:"d/m/Y H:i" }}</li>
+                    <li class="list-group-item"><strong>Número de puntos:</strong> {{ points_count }}</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Lista de Puntos</h5>
+                {% if points %}
+                    <ul class="list-group">
+                        {% for point in points %}
+                            <li class="list-group-item">
+                                A = {{ point.0|floatformat:3 }}, 
+                                B = {{ point.1|floatformat:3 }}, 
+                                C = {{ point.2|floatformat:3 }}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-muted">No se han definido puntos válidos para este diagrama.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="mt-4 text-center">
+            <a href="{% url 'home' %}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Volver al inicio
+            </a>
+            <a href="{% url 'eliminar_diagrama' diagram.id %}" class="btn btn-danger">
+                <i class="fas fa-trash-alt"></i> Eliminar diagrama
+            </a>
+        </div>
+    </div>
+    <a href="{% url 'exportar_csv' diagram.id %}" class="btn btn-outline-secondary">
+    <i class="fas fa-file-csv"></i> Exportar CSV
+        </a>
+
+</div>
+{% endblock %}

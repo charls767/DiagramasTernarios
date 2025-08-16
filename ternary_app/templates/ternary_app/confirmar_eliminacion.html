@@ -1,0 +1,24 @@
+{% extends 'ternary_app/base.html' %}
+
+{% block title %}Eliminar Diagrama{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="alert alert-warning text-center">
+            <h4 class="alert-heading"><i class="fas fa-exclamation-triangle"></i> Confirmar Eliminación</h4>
+            <p>¿Estás seguro de que deseas eliminar el diagrama <strong>"{{ diagram.title }}"</strong>?</p>
+            <hr>
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger me-2">
+                    <i class="fas fa-trash-alt"></i> Sí, eliminar
+                </button>
+                <a href="{% url 'ver_diagrama' diagram.id %}" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Cancelar
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
